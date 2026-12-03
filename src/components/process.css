@@ -1,0 +1,329 @@
+.process {
+  position: relative;
+  margin-top: 209px;
+}
+
+.process__stage {
+  position: relative;
+}
+
+.process__title {
+  position: relative;
+  z-index: 4;
+  max-width: 560px;
+  margin-left: 0;
+  font-size: clamp(38px, 10.5vw, 62px);
+  line-height: 0.962;
+  text-align: left;
+  transform: translateY(-200px);
+}
+
+.process__visual {
+  display: none;
+}
+
+.process__main {
+  position: relative;
+  top: calc(44.22px + 15.495vw);
+  right: 70px;
+  width: 100%;
+  height: auto;
+}
+
+.process__hover {
+  display: none;
+}
+
+.process__front {
+  display: none;
+}
+
+.process__cards {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.process-card {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  aspect-ratio: 440 / 532;
+  min-height: 360px;
+  padding: max(20px, 9.09cqw);
+  overflow: hidden;
+  border-radius: 24px;
+  background: transparent;
+  color: var(--white);
+}
+
+.process-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background: var(--dark);
+}
+
+.process-card__clip {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  border-radius: inherit;
+  padding: inherit;
+}
+
+.process-card__bull {
+  display: none;
+}
+
+@media (max-width: 1199px) {
+  .process-card {
+    overflow: visible;
+  }
+
+  .process-card__bull {
+    position: absolute;
+    top: -230px;
+    right: auto;
+    bottom: auto;
+    left: 0;
+    z-index: 1;
+    display: block;
+    width: 320px;
+    height: auto;
+    max-width: none;
+    object-fit: contain;
+    object-position: left top;
+    pointer-events: none;
+  }
+}
+
+.process-card__image {
+  position: absolute;
+  left: var(--ixp);
+  top: var(--iyp);
+  right: auto;
+  z-index: 0;
+  width: var(--iwp);
+  height: var(--ihp);
+  max-width: none;
+  object-fit: cover;
+  transform: matrix(var(--ia), var(--ib), var(--ic), var(--id), 0, 0);
+  pointer-events: none;
+}
+
+.process-card__content {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  min-height: 0;
+}
+
+.process-card__number {
+  font-size: max(28px, 14.545cqw);
+  line-height: 0.95;
+}
+
+.process-card__text {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 88%;
+}
+
+.process-card__title {
+  font-size: max(34px, 14.545cqw);
+  line-height: 0.95;
+}
+
+.process-card__description {
+  font-size: max(14px, 6.364cqw);
+  line-height: 1.35;
+}
+
+@media (min-width: 1200px) {
+  .process {
+    margin-top: 0;
+    height: calc(1323px * var(--u));
+  }
+
+  .process__stage {
+    height: calc(1323px * var(--u));
+  }
+
+  .process__title {
+    position: absolute;
+    left: calc(1380px * var(--u));
+    top: calc(120px * var(--u));
+    z-index: 4;
+    transform: none;
+    width: calc(440px * var(--u));
+    max-width: none;
+    font-size: calc(128.6585px * var(--u));
+    line-height: calc(123.7346px * var(--u));
+  }
+
+  .process__visual {
+    position: absolute;
+    left: calc(876px * var(--u));
+    top: calc(3px * var(--u));
+    z-index: 1;
+    width: calc(791px * var(--u));
+    height: calc(1054px * var(--u));
+    margin: 0;
+    pointer-events: auto;
+  }
+
+  .process__main {
+    position: static;
+    top: auto;
+    right: auto;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .process__hover {
+    position: absolute;
+    left: calc(-16px * var(--u));
+    top: calc(281px * var(--u));
+    z-index: 4;
+    display: block;
+    opacity: 0;
+    width: calc(871px * var(--u));
+    height: calc(963px * var(--u));
+    pointer-events: none;
+  }
+
+  .process__front {
+    position: absolute;
+    left: calc(860px * var(--u));
+    top: calc(284px * var(--u));
+    z-index: 4;
+    display: block;
+    opacity: 0;
+    width: calc(871px * var(--u));
+    height: calc(963px * var(--u));
+    pointer-events: none;
+  }
+
+  .process__front.is-active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .process__visual.is-active .process__main {
+    display: none;
+  }
+
+  .process__visual.is-active .process__hover {
+    opacity: 1;
+  }
+
+  .process__piece {
+    position: absolute;
+    display: block;
+    overflow: hidden;
+  }
+
+  .process__piece-image {
+    position: absolute;
+    max-width: none;
+    object-fit: fill;
+  }
+
+  .process__piece--main .process__piece-image {
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .process__piece--main {
+    left: 0;
+    top: 0;
+    width: calc(871px * var(--u));
+    height: calc(963px * var(--u));
+  }
+
+  .process__piece--right {
+    left: calc(143px * var(--u));
+    top: 0;
+    width: calc(340px * var(--u));
+    height: calc(524px * var(--u));
+  }
+
+  .process__piece--right .process__piece-image {
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .process__piece--left {
+    left: 0;
+    top: 0;
+    width: calc(143px * var(--u));
+    height: calc(371px * var(--u));
+  }
+
+  .process__cards {
+    display: block;
+    margin: 0;
+  }
+
+  .process-card {
+    position: absolute;
+    left: calc(var(--left) * var(--u));
+    top: calc(var(--top) * var(--u));
+    z-index: 3;
+    width: calc(440px * var(--u));
+    height: calc(532px * var(--u));
+    min-height: 0;
+    padding: calc(40px * var(--u));
+    border-radius: calc(24px * var(--u));
+  }
+
+  .process-card__image {
+    z-index: 2;
+  }
+
+  .process-card__content {
+    position: relative;
+    z-index: 1;
+    height: 100%;
+    min-height: 0;
+  }
+
+  .process-card__number {
+    font-size: calc(64px * var(--u));
+    line-height: calc(60.8px * var(--u));
+  }
+
+  .process-card__text {
+    gap: calc(16px * var(--u));
+    max-width: none;
+  }
+
+  .process-card__title {
+    font-size: calc(64px * var(--u));
+    line-height: calc(60.8px * var(--u));
+  }
+
+  .process-card__description {
+    font-size: calc(28px * var(--u));
+    line-height: calc(30.24px * var(--u));
+  }
+}
+
+
+
